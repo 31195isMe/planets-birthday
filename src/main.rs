@@ -40,7 +40,7 @@ async fn greet(Path(name): Path<String>) -> impl IntoResponse {
 
 #[tokio::main]
 async fn main() {
-    let app = Router::new().route("/", get(greet));
+    let app = Router::new().route("/{name}", get(greet));
 
     // Read the PORT environment variable provided by Render (default to 3000 locally)
     let port = env::var("PORT").unwrap_or_else(|_| "3000".to_string());
